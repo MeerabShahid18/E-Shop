@@ -1,0 +1,21 @@
+//create token and saving that in cookie
+
+const sendToken=(user, statusCode, res)=>{
+    const token=user.getJwtToken();
+
+    //Options for cookie
+    const options={
+        expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+        httpOnly: true,
+        sameSite: "lax", // 👈 change
+        secure: false,   // 👈 change
+    };
+
+    res.status(statusCode).cookie("token", token, options).json({
+        success: true,
+        user,
+        token
+    });
+};
+
+module.exports=sendToken;

@@ -1,6 +1,6 @@
 const app = require("./app");
 const connectDatabase = require("./db/Database");
-
+const cloudinary = require("cloudinary");
 //handling uncaught exception
 process.on("uncaughtException", (err) => {
   console.log(`Error : ${err.message}`);
@@ -11,18 +11,23 @@ process.on("uncaughtException", (err) => {
 if (process.env.NODE_ENV !== "production") {
   //it means NODE.ENV==development
   require("dotenv").config({
-    path: "backend/config/.env",
+    path: "config/.env",
   });
 }
 
 //connect to db
 connectDatabase();
 
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+  secure: true,
+});
+
 //create server
 const server = app.listen(process.env.PORT, () => {
-  console.log(
-    `server is running on http://localhost:${process.env.PORT}`,
-  );
+  console.log(`server is running on http://localhost:${process.env.PORT}`);
 });
 
 // unhandled promise rejection
